@@ -1,0 +1,2 @@
+Placeholder for Kidney Model.
+Future implementation will replace this with a .pkl or .h5 file.

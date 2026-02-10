@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Baaki default styles agar hain to rehne do, ya hata do */
+body {
+  background: #f2f2eb; /* Design ka background color */
+}
