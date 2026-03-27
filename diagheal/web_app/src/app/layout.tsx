@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Poppins, Barlow, Raleway } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
+import { ThemeProvider } from "@/context/ThemeProvider";
+import { AuthProvider } from "@/context/AuthContext";
 
 // Font Configuration
 const poppins = Poppins({
@@ -27,6 +29,7 @@ export const metadata: Metadata = {
   description: "AI Health Analysis",
 };
 
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -34,13 +37,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      {/* Added bg-[#f2f2eb] here for global background color */}
-      <body className={`${poppins.variable} ${barlow.variable} ${raleway.variable} antialiased bg-[#f2f2eb]`}>
-
-        {/* Navbar is now global - it will show on every page */}
-        <Navbar />
-
-        {children}
+      {/* Dynamic background color handled by ThemeProvider via CSS classes */}
+      <body className={`${poppins.variable} ${barlow.variable} ${raleway.variable} antialiased bg-[#f2f2eb] dark:bg-dark-bg dark:text-gray-100 transition-colors duration-300`}>
+        <ThemeProvider>
+          <AuthProvider>
+            <Navbar />
+            {children}
+          </AuthProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
